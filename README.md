@@ -4,7 +4,7 @@
 
 Product catalogue and company website for KRIVETY, a bath accessories and home hardware brand based in Rajkot, India.
 
-> **Status:** design stage. There is no production app yet. The Home page design mockup lives on the `mockup` branch.
+> **Status:** design stage. There is no production app yet. The Home and Collections design mockups are being developed on the `Jammy` branch.
 
 ---
 
@@ -69,6 +69,7 @@ The visual direction is under review, based on the Home mockup:
 |---|---|
 | Product data and taxonomy | Explored; six-category split approved |
 | Home page design mockup | Built; awaiting approval |
+| Collections page mockup | Built; six stacked category cards |
 | Production app | Not started |
 | Product data | Partial; hardware details and some contact details pending |
 | SEO | Planned; not implemented |
@@ -77,12 +78,15 @@ The mockup is a static design artifact:
 
 ```text
 mockups/
-├─ index.html          # open this in a browser
-├─ assets/             # logo, hero, hardware and product crops
+├─ index.html          # Home
+├─ collections.html    # Collections — six full-size stacked category cards
+├─ assets/
+│  ├─ site.css         # shared design tokens and components
+│  └─ logo, hero, hardware and product crops
 └─ previews/           # 1440 / 768 / 360 full-page screenshots
 ```
 
-No build step is needed. Open `mockups/index.html` in any browser, or view the preview images.
+The Collections page uses sticky, full-size rectangles: each category pins on scroll while the previous cards scale down. No build step is needed. Open `mockups/index.html` or `mockups/collections.html` in any browser, or view the preview images.
 
 ## Planned stack
 
@@ -102,7 +106,8 @@ Not installed yet. Intended for the production build:
 ## Repository notes
 
 - `main` — project README and future production code
-- `mockup` — static Home page design mockup
+- `mockup` — original static Home page design mockup
+- `Jammy` — working branch for the Home and Collections mockups
 - Large source catalogues and image packs stay local and are excluded via `.gitignore`
 - The catalogue and image pack are the source of truth for product data
 - No product claims, specs, certifications, prices or contact details should be invented

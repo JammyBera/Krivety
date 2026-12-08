@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collections — KRIVETY</title>
+<meta name="description" content="Explore the KRIVETY catalogue by category: bath sets, bath accessories, shelves, floor drains, door and cabinet hardware, and kitchen.">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" type="image/png" href="assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* ===== Collections page ===== */
+  .nav a.is-current{color:var(--ink)}
+  .nav a.is-current::after{transform:scaleX(1)}
+  .mobile-panel nav a.is-current{color:var(--blue)}
+
+  .col-open{padding-block:clamp(60px,9vw,130px) clamp(36px,5vw,72px);border-bottom:1px solid var(--line)}
+  .col-open .display{
+    font-size:clamp(64px,11vw,156px);line-height:.84;letter-spacing:-.035em;
+    margin-top:20px;max-width:11ch;
+  }
+  .col-open p{
+    margin:clamp(20px,3vw,34px) 0 0;max-width:46ch;
+    font-size:15px;line-height:1.75;color:var(--ink-60);
+  }
+  .col-open .col-meta{
+    display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;
+    font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-60);
+  }
+  .col-open .col-meta span{display:inline-flex;align-items:center;gap:10px}
+  .col-open .col-meta span::before{content:"";width:18px;height:1px;background:var(--blue)}
+
+  .stack-section{padding-block:clamp(34px,5vw,70px) clamp(50px,7vw,100px)}
+  .stack-card{
+    position:sticky;
+    top:calc(var(--head-h) + 12px + var(--i) * 8px);
+    z-index:var(--z);
+    display:block;
+    width:min(100%,1160px);
+    height:min(76vh,720px);
+    margin:0 auto clamp(28px,5vh,70px);
+    overflow:hidden;
+    background:var(--ink);
+    color:var(--chalk);
+    transform:scale(var(--scale,1));
+    transform-origin:50% 0;
+    box-shadow:0 30px 70px -45px rgba(11,26,38,.7);
+  }
+  .stack-card:last-of-type{margin-bottom:clamp(70px,16vh,180px)}
+  .stack-img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center;
+    transition:transform 1.2s cubic-bezier(.2,.7,.2,1);
+  }
+  .stack-card:hover .stack-img{transform:scale(1.045)}
+  .stack-scrim{position:absolute;inset:0;background:rgba(11,26,38,.44)}
+  .stack-card::before{
+    content:"";position:absolute;top:clamp(24px,3.6vw,46px);left:clamp(24px,4vw,56px);
+    width:32px;height:2px;background:var(--sky);z-index:2;
+  }
+  .stack-top,.stack-bottom{
+    position:absolute;left:clamp(24px,4vw,56px);right:clamp(24px,4vw,56px);
+    z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;
+  }
+  .stack-top{top:clamp(48px,6vw,78px)}
+  .stack-num,.stack-count{
+    font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:rgba(244,241,234,.8);font-variant-numeric:tabular-nums;
+  }
+  .stack-bottom{bottom:clamp(26px,4vw,52px);align-items:flex-end}
+  .stack-title{
+    display:block;font-family:var(--serif);font-weight:400;
+    font-size:clamp(40px,6vw,88px);line-height:.9;letter-spacing:-.02em;
+    transition:color .3s ease;
+  }
+  .stack-card:hover .stack-title{color:#fff}
+  .stack-desc{
+    display:block;margin-top:10px;max-width:38ch;
+    font-size:14px;line-height:1.6;color:rgba(244,241,234,.78);
+  }
+  .stack-arrow{
+    display:flex;flex:none;color:rgba(244,241,234,.8);
+    transition:transform .5s cubic-bezier(.2,.7,.2,1),color .3s ease;
+  }
+  .stack-card:hover .stack-arrow{transform:translate(4px,-4px);color:#fff}
+
+  .series-band{border-top:1px solid var(--line);padding-block:clamp(48px,6vw,84px)}
+  .series-chips{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,3vw,38px);
+  }
+  .series-chips a{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-size:11px;font-weight:600;letter-spacing:.1em;
+    color:var(--ink-70);transition:border-color .3s ease,color .3s ease,background .3s ease;
+  }
+  .series-chips a::after{content:"↗";font-size:11px;opacity:.5;transition:transform .3s ease}
+  .series-chips a:hover{border-color:var(--blue);color:var(--blue);background:rgba(0,77,144,.04)}
+  .series-chips a:hover::after{transform:translate(2px,-2px)}
+
+  @media (max-width:760px){
+    .stack-card{height:min(70vh,560px);margin-bottom:26px}
+    .stack-card:last-of-type{margin-bottom:70px}
+    .stack-top{top:52px}
+    .stack-title{font-size:clamp(30px,8vw,44px)}
+    .stack-desc{font-size:12.5px}
+    .series-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scroll-snap-type:x mandatory}
+    .series-chips a{flex:0 0 auto;scroll-snap-align:start}
+    .col-open .display{font-size:clamp(58px,16vw,88px);max-width:10ch}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stack-card{transform:none !important}
+  }
+</style>
+</head>
+<body class="collections">
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-line" aria-hidden="true"><span></span></div>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="KRIVETY — FOR LUXURY HOME">
+      <img class="brand-mark" src="assets/logo-mark.png" alt="" width="129" height="123">
+      <span class="brand-text">
+        <img class="brand-word" src="assets/logo-wordmark.png" alt="KRIVETY" width="350" height="77">
+        <span class="brand-tag">FOR LUXURY HOME</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html#categories">Products</a>
+      <a href="collections.html" class="is-current">Collections</a>
+      <a href="index.html#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="head-actions">
+      <a class="btn-ghost" href="#contact">Enquire</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobilePanel">
+        <span class="bars" aria-hidden="true"><i></i><i></i></span>
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="index.html#categories"><span>01</span> Products</a>
+      <a href="collections.html" class="is-current"><span>02</span> Collections</a>
+      <a href="index.html#about"><span>03</span> About</a>
+      <a href="#contact"><span>04</span> Contact</a>
+    </nav>
+    <div class="panel-foot">
+      <span>Shree Hari Enterprise · Rajkot</span>
+      <a href="tel:+918000145004">+91 80001 45004</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="col-open wrap reveal" aria-labelledby="colTitle">
+    <p class="eyebrow">The catalogue</p>
+    <h1 class="display" id="colTitle">Six ways in.</h1>
+    <p>Browse by what the object is. Each piece also belongs to a series, so families can be completed across a room.</p>
+    <div class="col-meta"><span>12 series</span><span>5 finishes</span><span>304 stainless steel</span></div>
+  </section>
+
+  <section class="stack-section wrap" id="categories" aria-label="Product categories">
+      <a class="stack-card reveal" id="bath-sets" href="#series" style="--i:0;--z:1;--d:0.0s">
+        <img class="stack-img" src="assets/hero-urban.jpg" alt="Urban 304 five-piece bathroom set in polished stainless steel" width="1800" height="1200" loading="lazy">
+        <span class="stack-scrim" aria-hidden="true"></span>
+        <span class="stack-top"><span class="stack-num">01 / 06</span><span class="stack-count">12 sets</span></span>
+        <span class="stack-bottom">
+          <span>
+            <span class="stack-title">Bath Sets</span>
+            <span class="stack-desc">One five-piece set per series.</span>
+          </span>
+          <span class="stack-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </span>
+      </a>
+      <a class="stack-card reveal" id="bath-accessories" href="#series" style="--i:1;--z:2;--d:0.04s">
+        <img class="stack-img" src="assets/collection-accessories.jpg" alt="Stainless steel bath accessories arranged on a sage green surface" width="1800" height="1200" loading="lazy">
+        <span class="stack-scrim" aria-hidden="true"></span>
+        <span class="stack-top"><span class="stack-num">02 / 06</span><span class="stack-count">120+ pieces</span></span>
+        <span class="stack-bottom">
+          <span>
+            <span class="stack-title">Bath Accessories</span>
+            <span class="stack-desc">Soap dishes, dispensers, bars and hooks.</span>
+          </span>
+          <span class="stack-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </span>
+      </a>
+      <a class="stack-card reveal" id="shelves" href="#series" style="--i:2;--z:3;--d:0.08s">
+        <img class="stack-img" src="assets/collection-shelves.jpg" alt="Stainless steel wall shelf holding bathroom bottles" width="1800" height="1200" loading="lazy">
+        <span class="stack-scrim" aria-hidden="true"></span>
+        <span class="stack-top"><span class="stack-num">03 / 06</span><span class="stack-count">18 models</span></span>
+        <span class="stack-bottom">
+          <span>
+            <span class="stack-title">Shelves</span>
+            <span class="stack-desc">Plate, Light, Classic and Titan.</span>
+          </span>
+          <span class="stack-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </span>
+      </a>
+      <a class="stack-card reveal" id="floor-drains" href="#series" style="--i:3;--z:4;--d:0.12s">
+        <img class="stack-img" src="assets/collection-drains.jpg" alt="Stainless steel floor drain set into a grey tiled shower floor" width="1800" height="1200" loading="lazy">
+        <span class="stack-scrim" aria-hidden="true"></span>
+        <span class="stack-top"><span class="stack-num">04 / 06</span><span class="stack-count">11 designs</span></span>
+        <span class="stack-bottom">
+          <span>
+            <span class="stack-title">Floor Drains</span>
+            <span class="stack-desc">5×5 and 6×6 designs.</span>
+          </span>
+          <span class="stack-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </span>
+      </a>
+      <a class="stack-card reveal" id="hardware" href="#series" style="--i:4;--z:5;--d:0.16s">
+        <img class="stack-img" src="assets/hardware.jpg" alt="Close-up of KRIVETY cabinet handles in warm metallic finishes" width="1800" height="1200" loading="lazy">
+        <span class="stack-scrim" aria-hidden="true"></span>
+        <span class="stack-top"><span class="stack-num">05 / 06</span><span class="stack-count">56 handles</span></span>
+        <span class="stack-bottom">
+          <span>
+            <span class="stack-title">Door & Cabinet Hardware</span>
+            <span class="stack-desc">A second line of handles.</span>
+          </span>
+          <span class="stack-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </span>
+      </a>
+      <a class="stack-card reveal" id="kitchen" href="#series" style="--i:5;--z:6;--d:0.2s">
+        <img class="stack-img" src="assets/collection-kitchen.jpg" alt="Stainless steel chopping board with vegetables on a warm brown surface" width="1800" height="1200" loading="lazy">
+        <span class="stack-scrim" aria-hidden="true"></span>
+        <span class="stack-top"><span class="stack-num">06 / 06</span><span class="stack-count">2 boards</span></span>
+        <span class="stack-bottom">
+          <span>
+            <span class="stack-title">Kitchen</span>
+            <span class="stack-desc">Stainless chopping boards.</span>
+          </span>
+          <span class="stack-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </span>
+      </a>
+  </section>
+
+  <section class="series-band wrap" id="series" aria-labelledby="seriesTitle">
+    <div class="reveal">
+      <p class="eyebrow">Or browse by series</p>
+      <h2 class="display" id="seriesTitle">Twelve families.</h2>
+    </div>
+    <nav class="series-chips reveal" aria-label="Series">
+        <a href="#series">Urban</a>
+        <a href="#series">Luxe</a>
+        <a href="#series">Essence</a>
+        <a href="#series">Nova</a>
+        <a href="#series">Elite</a>
+        <a href="#series">Matrix</a>
+        <a href="#series">Flux</a>
+        <a href="#series">Imperia</a>
+        <a href="#series">Aura</a>
+        <a href="#series">Lyra</a>
+        <a href="#series">Nexo</a>
+        <a href="#series">Vertex</a>
+    </nav>
+  </section>
+
+<section class="enquiry" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap enquiry-grid">
+      <div class="reveal">
+        <p class="eyebrow">Enquiries</p>
+        <h2 id="contactTitle">Talk to us.</h2>
+        <p class="enquiry-lede">For stock, finishes, dealer pricing or the full catalogue.</p>
+      </div>
+
+      <div class="reveal" style="--d:.08s">
+        <dl class="contact-list">
+          <div class="contact-row">
+            <dt>Telephone</dt>
+            <dd><a href="tel:+918000145004">+91 80001 45004</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>Showroom</dt>
+            <dd>Shree Hari Enterprise, Rajkot 360022, Gujarat, India</dd>
+          </div>
+          <div class="contact-row">
+            <dt>Online</dt>
+            <dd><a href="https://www.krivetyhardware.com" target="_blank" rel="noopener">krivetyhardware.com</a></dd>
+          </div>
+        </dl>
+        <div class="enquiry-actions">
+          <a class="btn-solid" href="tel:+918000145004">
+            Call the showroom
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="quiet" href="https://www.krivetyhardware.com" target="_blank" rel="noopener">Visit the website</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo-lockup.png" alt="KRIVETY — FOR LUXURY HOME" width="350" height="233" loading="lazy">
+        <p>Bath accessories and hardware, catalogued in Rajkot, Gujarat.</p>
+      </div>
+
+      <div class="foot-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html#categories">Products</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="collections.html">Bath Sets</a></li>
+          <li><a href="collections.html">Bath Accessories</a></li>
+          <li><a href="collections.html">Shelves</a></li>
+          <li><a href="collections.html">Floor Drains</a></li>
+          <li><a href="collections.html#hardware">Hardware</a></li>
+          <li><a href="collections.html">Kitchen</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h3>Contact</h3>
+        <address>
+          Shree Hari Enterprise<br>
+          Rajkot 360022<br>
+          Gujarat, India
+        </address>
+        <ul style="margin-top:12px">
+          <li><a href="tel:+918000145004">+91 80001 45004</a></li>
+          <li><a href="https://www.krivetyhardware.com" target="_blank" rel="noopener">krivetyhardware.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Shree Hari Enterprise · Rajkot, Gujarat</span>
+      <span>FOR LUXURY HOME</span>
+      <span class="tag">Design mockup · for review</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    document.documentElement.classList.add('js');
+
+    var head = document.getElementById('siteHead');
+    var bar = document.querySelector('.scroll-line span');
+    var ticking = false;
+
+    function onScroll() {
+      var top = window.scrollY || document.documentElement.scrollTop || 0;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(top / max, 1) : 0) + ')';
+      if (head) head.classList.toggle('is-scrolled', top > 10);
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(onScroll);
+      }
+    }, { passive: true });
+    onScroll();
+
+    var revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    }
+
+    var menuBtn = document.querySelector('.menu-btn');
+    var panel = document.getElementById('mobilePanel');
+
+    function setMenu(open) {
+      if (!menuBtn || !panel) return;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      panel.classList.toggle('is-open', open);
+      panel.setAttribute('aria-hidden', String(!open));
+    }
+
+    if (menuBtn && panel) {
+      menuBtn.addEventListener('click', function () {
+        setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+      });
+      panel.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { setMenu(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenu(false);
+      });
+    }
+  })();
+</script>
+
+<script>
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.stack-card'));
+    if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ticking = false;
+    function offset(card) { return parseFloat(getComputedStyle(card).top) || 0; }
+    function stuck(card) { return card.getBoundingClientRect().top <= offset(card) + 2; }
+    function update() {
+      cards.forEach(function (card, i) {
+        var later = 0;
+        for (var j = i + 1; j < cards.length; j++) {
+          if (stuck(cards[j])) later++;
+        }
+        var scale = Math.max(0.9, 1 - later * 0.035);
+        card.style.setProperty('--scale', scale.toFixed(3));
+      });
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
+</body>
+</html>
