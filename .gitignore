@@ -1,0 +1,18 @@
+# Local source material — large catalogues and image packs
+/Product Details and Data/
+/Data/
+
+# Local agent tooling
+/.agents/
+/.opencode/
+/install-skills.sh
+/opencode.jsonc
+/skills-lock.json
+
+# Dependencies and build output (for the future app)
+node_modules/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
