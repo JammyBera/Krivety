@@ -17,7 +17,6 @@ Product catalogue and company website for KRIVETY, a bath accessories and home h
 | Company | Shree Hari Enterprise |
 | Location | Rajkot 360022, Gujarat, India |
 | Phone | +91 80001 45004 |
-| Website | [krivetyhardware.com](https://www.krivetyhardware.com) |
 | Site type | Catalogue and company website |
 | Audiences | End customers, wholesalers, retailers |
 | Transactions | None — no cart, checkout, accounts or payments |
