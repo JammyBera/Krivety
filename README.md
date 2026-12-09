@@ -61,7 +61,7 @@ The visual direction is under review, based on the Home mockup:
 - Chalk/cream base, ink graphite text, stone hairlines
 - Brand blue `#004D90`; sky `#009EE3` as a micro-accent
 - Instrument Serif for headlines, Manrope for UI
-- “The Line” as the signature detail — hairlines that draw, product plinths and divider rules
+- Hairlines, product plinths and divider rules as recurring details
 
 ## Current status
 
@@ -79,7 +79,7 @@ The mockup is a static design artifact:
 
 ```text
 mockups/
-├─ index.html          # Home — three-slide hero, The Line story, series strip
+├─ index.html          # Home — three-slide hero and series strip
 ├─ collections.html    # Collections — six full-size stacked category cards
 ├─ DESIGN-NOTES.md     # locked tokens, motion and interaction spec
 ├─ assets/

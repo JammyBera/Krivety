@@ -55,22 +55,6 @@ Behaviour:
 
 Copy is catalogue-factual. No finish, material or performance claim is added.
 
-## The Line — scroll story
-
-`#story` sits between the category index and Selected Pieces.
-
-- Left column: sticky `THE LINE` label, headline, one sentence of context.
-- Right column: a 1 px blue rail whose fill follows scroll progress through the
-  section, using the same `requestAnimationFrame` discipline as the top progress
-  hairline.
-- Three stops: `01 Choose a series`, `02 Pick a finish`, `03 Ask for the set`.
-- Stops reveal with the shared `IntersectionObserver` as they enter view.
-- Mobile: one column, rail on the left, no sticky label.
-- Reduced motion: rail fully drawn and all stops visible with no transitions.
-
-The production version may pin the section with GSAP ScrollTrigger, but the
-reading order and copy stay the same.
-
 ## Series strip
 
 Below the six category rows: `Or browse by series` plus twelve chips — Urban,
