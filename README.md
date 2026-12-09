@@ -68,8 +68,9 @@ The visual direction is under review, based on the Home mockup:
 | Stage | State |
 |---|---|
 | Product data and taxonomy | Explored; six-category split approved |
-| Home page design mockup | Built; awaiting approval |
+| Home page design mockup | Design-lock pass applied; awaiting approval |
 | Collections page mockup | Built; six stacked category cards |
+| Interaction notes | `mockups/DESIGN-NOTES.md` |
 | Production app | Not started |
 | Product data | Partial; hardware details and some contact details pending |
 | SEO | Planned; not implemented |
@@ -78,15 +79,16 @@ The mockup is a static design artifact:
 
 ```text
 mockups/
-├─ index.html          # Home
+├─ index.html          # Home — three-slide hero, The Line story, series strip
 ├─ collections.html    # Collections — six full-size stacked category cards
+├─ DESIGN-NOTES.md     # locked tokens, motion and interaction spec
 ├─ assets/
 │  ├─ site.css         # shared design tokens and components
 │  └─ logo, hero, hardware and product crops
 └─ previews/           # 1440 / 768 / 360 full-page screenshots
 ```
 
-The Collections page uses sticky, full-size rectangles: each category pins on scroll while the previous cards scale down. No build step is needed. Open `mockups/index.html` or `mockups/collections.html` in any browser, or view the preview images.
+The Home hero cycles three catalogue still lifes with line-by-line text reveals; the Collections page uses sticky, full-size rectangles, each pinning while the previous cards scale down. No build step is needed. Open `mockups/index.html` or `mockups/collections.html` in any browser, or view the preview images.
 
 ## Planned stack
 

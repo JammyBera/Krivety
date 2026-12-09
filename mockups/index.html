@@ -64,18 +64,42 @@
   <section class="hero wrap" id="top" aria-labelledby="heroTitle">
     <div class="hero-grid">
       <div class="hero-media">
-        <img src="assets/hero-urban.jpg" alt="Urban 304 five-piece bathroom set in polished stainless steel on a dark stone surface" width="1800" height="2354" fetchpriority="high">
-        <div class="hero-cap">
-          <span>Urban 304 · five-piece set</span>
-          <span>01 / 06</span>
+        <div class="hero-slider" data-hero-slider>
+          <figure class="hero-slide is-active">
+            <img src="assets/hero-urban.jpg" alt="Urban 304 five-piece bathroom set in polished stainless steel on a dark stone surface" width="1800" height="2354" fetchpriority="high">
+          </figure>
+          <figure class="hero-slide" aria-hidden="true">
+            <img src="assets/hero-essence.jpg" alt="Essence 304 five-piece bathroom set in a warm metallic finish on a dark stone surface" width="1800" height="2386" loading="lazy">
+          </figure>
+          <figure class="hero-slide" aria-hidden="true">
+            <img src="assets/hero-elite.jpg" alt="Elite series bathroom accessories in polished stainless steel against a blue wall" width="1800" height="2386" loading="lazy">
+          </figure>
+        </div>
+        <div class="hero-foot">
+          <p class="hero-cap"><span data-hero-caption>Urban 304 · five-piece set</span></p>
+          <div class="hero-dots" role="group" aria-label="Choose a hero slide">
+            <button class="hero-dot is-active" type="button" data-hero-dot aria-label="Slide 1: Urban 304" aria-current="true">01</button>
+            <button class="hero-dot" type="button" data-hero-dot aria-label="Slide 2: Essence 304">02</button>
+            <button class="hero-dot" type="button" data-hero-dot aria-label="Slide 3: Elite">03</button>
+          </div>
         </div>
       </div>
 
       <div class="hero-copy">
-        <p class="eyebrow">304 stainless steel · Rajkot</p>
-        <h1 id="heroTitle">
-          <span>Everyday,</span>
-          <span><em>elevated.</em></span>
+        <p class="eyebrow" data-hero-eyebrow>304 stainless steel · Rajkot</p>
+        <h1 id="heroTitle" class="hero-title">
+          <span class="hero-lines is-active" data-hero-lines>
+            <span class="hero-line"><span>Everyday,</span></span>
+            <span class="hero-line"><span><em>elevated.</em></span></span>
+          </span>
+          <span class="hero-lines" data-hero-lines aria-hidden="true">
+            <span class="hero-line"><span>Ten pieces,</span></span>
+            <span class="hero-line"><span><em>one series.</em></span></span>
+          </span>
+          <span class="hero-lines" data-hero-lines aria-hidden="true">
+            <span class="hero-line"><span>Five finishes,</span></span>
+            <span class="hero-line"><span><em>one house.</em></span></span>
+          </span>
         </h1>
         <p class="hero-lede">Bath accessories and hardware for the quiet parts of a home. Twelve series, five finishes, and a five-piece set for every series.</p>
         <div class="hero-actions">
@@ -172,6 +196,56 @@
         <span class="cat-meta">2 boards</span>
         <span class="cat-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
       </a>
+    </div>
+
+    <div class="series-strip reveal">
+      <p class="eyebrow">Or browse by series</p>
+      <nav class="series-chips" aria-label="Series">
+        <a href="collections.html#series">Urban</a>
+        <a href="collections.html#series">Luxe</a>
+        <a href="collections.html#series">Essence</a>
+        <a href="collections.html#series">Nova</a>
+        <a href="collections.html#series">Elite</a>
+        <a href="collections.html#series">Matrix</a>
+        <a href="collections.html#series">Flux</a>
+        <a href="collections.html#series">Imperia</a>
+        <a href="collections.html#series">Aura</a>
+        <a href="collections.html#series">Lyra</a>
+        <a href="collections.html#series">Nexo</a>
+        <a href="collections.html#series">Vertex</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="story sec" id="story" aria-labelledby="storyTitle">
+    <div class="wrap story-grid">
+      <div class="story-intro reveal">
+        <p class="eyebrow">The line</p>
+        <h2 class="display" id="storyTitle">A line through the <em>house.</em></h2>
+        <p class="story-note">One catalogue, three moves — from the series to the finish to the set.</p>
+      </div>
+
+      <div class="story-rail" data-story>
+        <span class="story-line" aria-hidden="true"><span data-story-fill></span></span>
+        <ol class="story-stops">
+          <li class="story-stop reveal">
+            <span class="story-num">01</span>
+            <h3>Choose a series</h3>
+            <p>Twelve families, ten pieces each.</p>
+          </li>
+          <li class="story-stop reveal" style="--d:.08s">
+            <span class="story-num">02</span>
+            <h3>Pick a finish</h3>
+            <p>SS, Antique, Z Black, PVD Gold, PVD RG.</p>
+          </li>
+          <li class="story-stop reveal" style="--d:.16s">
+            <span class="story-num">03</span>
+            <h3>Ask for the set</h3>
+            <p>A five-piece set for every series.</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -433,6 +507,115 @@
         if (e.key === 'Escape') setMenu(false);
       });
     }
+  })();
+</script>
+
+<script>
+  (function () {
+    /* Hero slider: three catalogue still lifes, line-by-line headline reveal. */
+    var slider = document.querySelector('[data-hero-slider]');
+    var hero = document.querySelector('.hero');
+    if (!slider || !hero) return;
+
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('.hero-slide'));
+    var groups = Array.prototype.slice.call(document.querySelectorAll('[data-hero-lines]'));
+    var dots = Array.prototype.slice.call(document.querySelectorAll('[data-hero-dot]'));
+    var cap = document.querySelector('[data-hero-caption]');
+    var eyebrow = document.querySelector('[data-hero-eyebrow]');
+    var captions = ['Urban 304 · five-piece set', 'Essence 304 · five-piece set', 'Elite · five-piece set'];
+    var eyebrows = ['304 stainless steel · Rajkot', 'Essence 304 series', 'Elite series'];
+    var current = 0;
+    var timer = null;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function show(n) {
+      current = (n + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle('is-active', i === current);
+        slide.setAttribute('aria-hidden', String(i !== current));
+      });
+      groups.forEach(function (group, i) {
+        group.classList.toggle('is-active', i === current);
+        if (i === current) group.removeAttribute('aria-hidden');
+        else group.setAttribute('aria-hidden', 'true');
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === current);
+        if (i === current) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      if (cap) cap.textContent = captions[current];
+      if (eyebrow) eyebrow.textContent = eyebrows[current];
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function canAuto() {
+      return !reduce.matches && !slider.matches(':hover') && !hero.contains(document.activeElement);
+    }
+
+    function start() {
+      stop();
+      if (canAuto()) timer = setInterval(function () { show(current + 1); }, 7000);
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        show(i);
+        stop();
+      });
+    });
+
+    var dotWrap = dots.length ? dots[0].parentElement : null;
+    if (dotWrap) {
+      dotWrap.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        show(current + (e.key === 'ArrowRight' ? 1 : -1));
+        if (dots[current]) dots[current].focus();
+        stop();
+      });
+    }
+
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    hero.addEventListener('focusin', stop);
+    hero.addEventListener('focusout', function (e) {
+      if (!hero.contains(e.relatedTarget)) start();
+    });
+    if (reduce.addEventListener) {
+      reduce.addEventListener('change', function () { if (reduce.matches) stop(); else start(); });
+    }
+
+    show(0);
+    start();
+
+    /* The Line: a hairline drawn by scroll progress through the story section. */
+    var story = document.querySelector('[data-story]');
+    var fill = story ? story.querySelector('[data-story-fill]') : null;
+    if (!story || !fill) return;
+    var ticking = false;
+
+    function drawLine() {
+      var rect = story.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var startY = vh * 0.82;
+      var total = rect.height + vh * 0.22;
+      var progress = Math.min(Math.max((startY - rect.top) / total, 0), 1);
+      fill.style.setProperty('--p', progress.toFixed(4));
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(drawLine);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', drawLine);
+    drawLine();
   })();
 </script>
 </body>
